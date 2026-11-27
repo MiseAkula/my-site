@@ -1,0 +1,683 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+@mixin textR($a, $color: black){
+    font-family: RubikRegular;
+    font-size: $a+px;
+    color: $color;
+}
+
+@mixin textM($a, $color: black){
+    font-family: RubikMedium;
+    font-size: $a+px;
+    color: $color;
+}
+
+@font-face {
+    font-family: RubikMedium;
+    src: url(../font/static/Rubik-Medium.ttf);
+}
+
+@font-face {
+    font-family: RubikRegular;
+    src: url(../font/static/Rubik-Regular.ttf);
+}
+
+.container {
+    width: 1180px;
+    /* height: 100vh; */
+    /* background-color:rgb(111, 199, 111); */
+    margin: 0 auto;
+    align-items: center;
+}   
+
+.header {
+    height: 40px;
+    /* background-color: rgb(230, 168, 92); */
+    margin-top: 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-logo {
+    display: flex;
+    align-items: center;
+}
+
+.header-logo-name {
+    @include textM(20);
+    margin-left: 11.88px;
+}
+
+.header_search-txt {
+    font-family: RubikMedium;
+    width: 320px;
+    height: 28px;
+    border: none;
+    border-bottom: 1px black solid;
+    background-color: transparent;
+}
+
+.header_search-txt:focus {
+    outline: none;
+}
+
+.header_search-txt:placeholder {
+    @include textR(16, #828282)
+}
+
+.header-bottom-search {
+    font-family: RubikMedium;
+    color: red;
+    border: none;
+    background-color: white;
+    width: 50px;
+    height: 19px;
+}
+
+.header-bottom-enter {
+    font-family: RubikMedium;
+    color: white;
+    background-color: red;
+    width: 113px;
+    height: 38px;
+    text-align: center;
+    border-radius: 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+}
+
+.header-bottom-enter:hover {
+    background-color: #CC221B;
+}
+
+.nav {
+    margin: 44px auto 32px auto;
+    width: 311px;
+    display: flex;
+    justify-content: space-between;
+    height: 42px;
+}
+
+.nav_a {
+    @include textM(28, #333333);
+    text-decoration: none;
+}
+
+.nav_a:hover {
+    border-bottom: 2px red solid;
+    padding-bottom: 9px;
+    color: red;
+}
+
+.tel {
+    height: 162px;
+    width: 1180px;
+    background-color: #F2F2F2;
+    display: flex;
+    font-family: RubikRegular;
+    border-radius: 8px;
+    justify-content: space-between;
+    margin: 16px 0 16px 0;
+}
+
+.tel-h {
+    @include textM(20);
+    margin: 21px 0 17px 0;
+}
+
+.tel-p-p {
+    display: flex;
+    margin: 12px 0 12px 0;
+}
+
+.tel-p-p-time {
+    margin: 0 16px 0 0;
+}
+
+.tel-p-grup {
+    margin: 0 0 19px 0;
+    font-size: 16px;
+}
+
+.tel-p-p-red {
+    margin: 0 0 16px 0;
+    color: red;
+    display: flex;
+}
+
+.tel-1-p-2 {
+    width: 694px;
+}
+
+.tel-1-img {
+    margin: auto auto auto auto;
+}
+
+.custom-scroll {
+    height: 700px;
+    overflow-y: auto;
+    width: 1200px;
+}
+
+.custom-scroll::-webkit-scrollbar {
+    width: 8px;
+}
+
+.custom-scroll::-webkit-scrollbar-track {
+    background-color: #f2f2f2;
+    border-radius: 6px;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb {
+    background-color: #bdbdbd;
+    border-radius: 6px;
+    border: 2px solid #f2f2f2;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+    background-color: #bdbdbd;
+}
+
+.footer {
+    background-color: #f2f2f2;
+    margin-top: 72px;
+}
+
+.footer-container {
+    height: 120px;
+    align-items: center;
+    display: flex;
+}
+
+.footer__info {
+    margin-left: 39.98px;
+}
+
+.footer__info-p {
+    @include textR(16, #333333);
+}
+
+.footer__info-a {
+    @include textM(16, #1F4766);
+    text-decoration: none;
+}
+
+.footer__info-p:nth-child(2) {
+    margin: 6px 0 10px 0;
+}
+
+.modal-overlay {
+    display: none; 
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-overlay:target {
+    display: flex;
+}
+
+
+.model {
+    background-color: #ffffff; 
+    padding: 30px 50px 40px 50px; 
+    font-family: RubikRegular;
+    font-size: 16px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.model-p {
+    text-align: center;
+    font-family: RubikMedium;
+    font-size: 28px;
+}
+
+.model-form {
+    font-family: RubikMedium;
+    width: 232px;
+    height: 28px;
+    border: none;
+    border-bottom: 1px black solid;
+}
+
+.model-form:focus {
+    outline: none;
+}
+
+.model-check {
+    display: flex;
+}
+
+.model-checkbox-p {
+    margin: 0 0 0 8px;
+    opacity: 0;
+}
+
+.checkbox-input {
+  position: absolute;
+  opacity: 0;
+  width: 16px;
+  height: 16px;
+  z-index: 20;
+}
+
+.moodel-checkbox-mark {
+    border: 1px solid black;
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    z-index: 10;
+}
+
+.moodel-checkbox {
+    position: absolute;
+    border: 1px solid black;
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    z-index: 10;
+}
+
+.checkbox-input:checked ~ .moodel-checkbox-mark{
+    opacity: 1;
+}
+
+
+.model-registr {
+    margin: 36px 0 0 0;
+}
+
+.model-registr-form {
+    margin: 24px 0 24px 0;
+}
+
+.model-button {
+    margin: 111px 0 0 0;
+    font-family: RubikMedium;
+    width: 113px;
+    height: 38px;
+    background-color: red;
+    border-radius: 6px;
+    color: white;
+    border: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    position: relative;
+}
+
+.model-button:hover {
+    background-color: #c91818;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media screen and (max-width: 400px) {
+
+.container {
+    width: 100%;
+    /* height: 100vh; */
+    /* background-color:rgb(111, 199, 111); */
+    margin: 0 auto;
+    align-items: center;
+}   
+
+.header {
+    height: 40px;
+    /* background-color: rgb(230, 168, 92); */
+    margin-top: 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-logo {
+    display: flex;
+    align-items: center;
+}
+
+.header-logoimg {
+    height: 25px;
+}
+
+.header-logo-name {
+    font-family: RubikMedium;
+    font-size: 12px;
+    color: black;
+    margin-left: 11.88px;
+}
+
+.header_search-txt {
+    font-family: RubikMedium;
+    width: 100px;
+    height: 28px;
+    border: none;
+    border-bottom: 1px black solid;
+    background-color: transparent;
+}
+
+.header_search-txt:focus {
+    outline: none;
+}
+
+.header_search-txt::placeholder {
+    font-family: RubikRegular;
+    font-size: 12px;
+    color: #828282;
+}
+
+.header-bottom-search {
+    font-family: RubikMedium;
+    color: red;
+    border: none;
+    background-color: white;
+    width: 50px;
+    height: 19px;
+}
+
+.header-bottom-enter {
+    font-size: 12px;
+    font-family: RubikMedium;
+    color: white;
+    background-color: red;
+    width: 65px;
+    height: 30px;
+    text-align: center;
+    border-radius: 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+}
+
+.header-bottom-enter:hover {
+    background-color: #CC221B;
+}
+
+.nav {
+    margin: 44px auto 32px auto;
+    width: 311px;
+    display: flex;
+    justify-content: space-between;
+    height: 42px;
+}
+
+.nav_a {
+    font-family: RubikMedium;
+    font-size: 28px;
+    color: #333333;
+    text-decoration: none;
+}
+
+.nav_a:hover {
+    border-bottom: 2px red solid;
+    padding-bottom: 9px;
+    color: red;
+}
+
+.tel {
+    height: 150px;
+    width: 380px;
+    background-color: #F2F2F2;
+    display: flex;
+    align-items: center;
+    font-family: RubikRegular;
+    border-radius: 8px;
+    margin: 16px 0 16px 0;
+    overflow: hidden;
+}
+
+
+
+.tel-h {
+    font-family: RubikMedium;
+    font-size: 16px;
+    margin: 20px;
+}
+
+.tel-1-img {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;    
+    flex-shrink: 0;           
+    margin-left: 16px;
+}
+
+.tel-information {
+    flex: 1;
+    padding: 0 16px;
+}
+
+.tel-p-p {
+    display: flex;
+    margin: 12px 0 12px 0;
+}
+
+.tel-p-p-time {
+    margin: 0 16px 0 0;
+}
+
+.tel-p-grup {
+    margin: 10px 0 19px 0;
+    font-size: 12px;
+}
+
+.tel-p-p-red {
+    margin: 0 0 16px 0;
+    color: red;
+    display: flex;
+}
+
+.tel-1-p-2 {
+    width: 340px;
+}
+
+.custom-scroll {
+    height: 700px;
+    overflow-y: auto;
+    width: 393px;
+}
+
+.custom-scroll::-webkit-scrollbar {
+    width: 8px;
+}
+
+.custom-scroll::-webkit-scrollbar-track {
+    background-color: #f2f2f2;
+    border-radius: 6px;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb {
+    background-color: #bdbdbd;
+    border-radius: 6px;
+    border: 2px solid #f2f2f2;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+    background-color: #bdbdbd;
+}
+
+.footer {
+    background-color: #f2f2f2;
+    margin-top: 72px;
+}
+
+.footer-container {
+    height: 120px;
+    align-items: center;
+    display: flex;
+}
+
+.footer__info {
+    margin-left: 39.98px;
+}
+
+.footer__info-p {
+    @include textR(13, #333333);
+}
+
+.footer__info-a {
+    @include textM(13, #1F4766);
+    text-decoration: none;
+}
+
+.footer__info-p:nth-child(2) {
+    margin: 6px 0 10px 0;
+}
+
+.modal-overlay {
+    display: none; 
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-overlay:target {
+    display: flex;
+}
+
+
+.model {
+    background-color: #ffffff; 
+    padding: 30px 50px 40px 50px; 
+    font-family: RubikRegular;
+    font-size: 16px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.model-p {
+    text-align: center;
+    font-family: RubikMedium;
+    font-size: 28px;
+}
+
+.model-form {
+    font-family: RubikMedium;
+    width: 232px;
+    height: 28px;
+    border: none;
+    border-bottom: 1px black solid;
+}
+
+.model-form:focus {
+    outline: none;
+}
+
+.model-check {
+    display: flex;
+    position: relative;
+}
+
+.model-checkbox-p {
+    margin: 0 0 0 8px;
+}
+
+.checkbox-input {
+  position: absolute;
+  opacity: 0;
+  width: 16px;
+  height: 16px;
+  z-index: 20;
+}
+
+.moodel-checkbox-mark {
+    border: 1px solid black;
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    z-index: 10;
+}
+
+.moodel-checkbox {
+    position: absolute;
+    border: 1px solid black;
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    z-index: 10;
+}
+
+.checkbox-input:checked ~ .moodel-checkbox-mark{
+    opacity: 1;
+}
+
+
+.model-registr {
+    margin: 36px 0 0 0;
+}
+
+.model-registr-form {
+    margin: 24px 0 24px 0;
+}
+
+.model-button {
+    margin: 111px 0 0 0;
+    font-family: RubikMedium;
+    width: 113px;
+    height: 38px;
+    background-color: red;
+    border-radius: 6px;
+    color: white;
+    border: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    position: relative;
+}
+
+.model-button:hover {
+    background-color: #c91818;
+}
+
+
+}
